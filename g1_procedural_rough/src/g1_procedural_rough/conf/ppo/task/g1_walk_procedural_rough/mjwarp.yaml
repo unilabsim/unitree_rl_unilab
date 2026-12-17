@@ -1,0 +1,32 @@
+# @package _global_
+# mjwarp owner: MuJoCo-Warp GPU physics, matching mjlab's native backend.
+defaults:
+  - /task/g1_walk_procedural_rough/base
+  - _self_
+
+training:
+  task_name: UnitreeG1WalkProceduralRough
+  sim_backend: mjwarp
+  play_render_mode: record
+
+algo:
+  num_envs: 2048
+  # Match mjlab Mjlab-Velocity-Rough-Unitree-G1 budget.
+  max_iterations: 30000
+  # Gentler early exploration: 0.5 keeps the initial random policy from
+  # slamming the feet into the procedural terrain.
+  actor:
+    distribution_cfg:
+      init_std: 0.5
+  obs_groups:
+    actor:
+      - actor
+
+env:
+  mjwarp_nconmax: 1024
+  mjwarp_njmax: 2048
+  events:
+    pd_gains: null
+    # mjwarp cannot await the previous tensor step receipt for interval
+    # randomization; keep push_robot on the mujoco owner only.
+    push_robot: null

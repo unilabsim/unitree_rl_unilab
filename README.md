@@ -81,3 +81,11 @@ core-named checkpoints require an explicit run-directory selection and are a
 breaking migration boundary.
 
 See [SUPPORT.md](SUPPORT.md) for the current downstream evidence boundary.
+
+## G1 rough velocity — trained migration (93/96)
+
+`g1_procedural_rough/` is the standalone UniLab migration of mjlab's
+`Mjlab-Velocity-Rough-Unitree-G1`, trained to **93/96** on the official
+3-terrain protocol (flat / pyramid slope / inverted slope, +0.6 m/s, 5 s,
+survive + >= 2.4 m). See `g1_procedural_rough/README.md` for results,
+training/eval commands, the robustness patches, and the weights release.

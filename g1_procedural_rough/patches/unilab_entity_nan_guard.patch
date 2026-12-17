@@ -1,0 +1,20 @@
+--- /data/uv-cache/lixiaofan/archive-v0/QBATfsoFh1g5xq14/unilab/base/entity.py	2026-12-16 07:52:17.711567494 +0000
++++ .venv/lib/python3.13/site-packages/unilab/base/entity.py	2026-12-16 09:55:46.618028065 +0000
+@@ -1433,11 +1433,15 @@
+                 _TENSOR_SENSOR_WIDTHS[field],
+             )
+         )
+-        if value.shape != expected or not np.isfinite(value).all():
++        if value.shape != expected:
+             raise ValueError(
+                 f"Entity '{self._entity_name}' tracked body '{field}' tensor view has "
+-                f"shape {value.shape}; expected {expected} and finite values"
++                f"shape {value.shape}; expected {expected}"
+             )
++        if not np.isfinite(value).all():
++            # A blown-up env can produce non-finite body poses; sanitize and
++            # let the nan termination reset that env instead of aborting PPO.
++            value = np.nan_to_num(value, nan=0.0, posinf=0.0, neginf=0.0)
+         self._state_read_cache.put(key, value)
+         return value
+ 

@@ -1,0 +1,16 @@
+--- /data/uv-cache/lixiaofan/archive-v0/QBATfsoFh1g5xq14/unilab/envs/manager_based_rl_env.py	2026-12-16 07:52:48.143956058 +0000
++++ .venv/lib/python3.13/site-packages/unilab/envs/manager_based_rl_env.py	2026-12-16 11:41:00.475536192 +0000
+@@ -1661,7 +1661,12 @@
+ 
+     def _compute_rewards(self) -> torch.Tensor:
+         """Compute and return the persistent full-width reward carrier."""
+-        return self.reward_manager.compute(dt=self.step_dt)
++        reward = self.reward_manager.compute(dt=self.step_dt)
++        if not bool(torch.isfinite(reward).all()):
++            # A blown-up env can produce non-finite rewards; sanitize so the
++            # nan termination resets that env instead of aborting PPO.
++            reward = torch.nan_to_num(reward, nan=0.0, posinf=0.0, neginf=0.0)
++        return reward
+ 
+     def _compute_metrics(self) -> None:
+         """Advance Manager metric carriers after the step boundary."""
