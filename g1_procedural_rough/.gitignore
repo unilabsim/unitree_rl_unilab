@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 *.pt
 *.mp4
+
+# local tensorboard helper
+tb_curated/

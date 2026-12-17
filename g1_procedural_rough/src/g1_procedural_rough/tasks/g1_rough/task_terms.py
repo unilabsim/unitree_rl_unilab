@@ -6,6 +6,7 @@ import numpy as np
 import torch
 from unilab.managers.manager_base import ManagerTermBase, ManagerTermBaseCfg
 from unilab.tasks.locomotion.common.gait_terms import _FootContactTerm
+from unilab.utils.math import quat_apply_inverse
 
 
 class HipContactPenalty(_FootContactTerm):
@@ -85,6 +86,39 @@ class TerrainBaseHeightBelowMinimum(TerrainBaseHeight):
         return torch.as_tensor(
             self._height(env) < self._minimum, dtype=torch.bool, device=env.device
         )
+
+
+class FootFlatStancePenalty(_FootContactTerm):
+    """Penalize non-flat sole orientation while a foot is in stance.
+
+    Returns the sum over feet of ``||projected_gravity_xy||^2`` expressed in
+    the foot frame, gated by the foot contact sensors (stance phase only).
+    Use a negative weight. Targets toe-tipping / heel-first contacts.
+    """
+
+    _allowed_params = _FootContactTerm._allowed_params | {"body_names", "std"}
+
+    def __init__(self, cfg: ManagerTermBaseCfg, env) -> None:
+        super().__init__(cfg, env)
+        names = cfg.params.get(
+            "body_names", ("left_ankle_roll_link", "right_ankle_roll_link")
+        )
+        self._body_names = tuple(names)
+        self._std = float(cfg.params.get("std", 0.05))
+
+    def __call__(self, env, **params) -> torch.Tensor:
+        del params
+        contact = self._contact_feet(env).to(torch.float32)
+        robot = env.scene[self.entity_name]
+        view = robot.body_tensor_view(env.device, list(self._body_names))
+        quat = view.quat_w
+        n, f = quat.shape[0], quat.shape[1]
+        gravity_w = robot.data.gravity_vec_w(env.device)[0]
+        pg = quat_apply_inverse(
+            quat.reshape(-1, 4), gravity_w.expand(n * f, 3)
+        ).reshape(n, f, 3)
+        nonflat = torch.sum(torch.square(pg[:, :, :2]), dim=2)
+        return torch.sum(nonflat * contact, dim=1)
 
 
 class StandStillPenalty(ManagerTermBase):

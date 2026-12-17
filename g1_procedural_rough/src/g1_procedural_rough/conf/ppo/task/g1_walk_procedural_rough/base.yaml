@@ -455,6 +455,15 @@ reward:
         _target_: unilab.managers.scene_entity_config.SceneEntityCfg
         name: robot
         body_names: [left_ankle_roll_link, right_ankle_roll_link]
+  foot_flat_stance:
+    func: g1_procedural_rough.tasks.g1_rough.task_terms.FootFlatStancePenalty
+    weight: -1.0
+    params:
+      body_names: [left_ankle_roll_link, right_ankle_roll_link]
+      sensor_groups:
+        - [left_foot_contact_0, left_foot_contact_1, left_foot_contact_2, left_foot_contact_3]
+        - [right_foot_contact_0, right_foot_contact_1, right_foot_contact_2, right_foot_contact_3]
+      contact_threshold: 0.5
   terrain_base_height:
     func: g1_procedural_rough.tasks.g1_rough.task_terms.TerrainBaseHeight
     weight: 0.0
