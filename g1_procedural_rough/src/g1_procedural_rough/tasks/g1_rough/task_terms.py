@@ -140,6 +140,26 @@ class FootFullContactReward(_FootContactTerm):
         return torch.stack(full, dim=1).to(torch.float32).mean(dim=1)
 
 
+class ToeUpStancePenalty(_FootContactTerm):
+    """Penalize heel-only contact (toe lifted) during stance.
+
+    Sole sensors 0/1 sit at the heel (x=-0.05) and 2/3 at the toe (x=+0.12).
+    A toe-up stance keeps only the heel sensors active; this term penalizes
+    that pattern directly, complementing the full-contact reward.
+    """
+
+    def __call__(self, env, **params) -> torch.Tensor:
+        del params
+        values = self._contact_values(env)
+        pen = []
+        for columns in self._columns:
+            c = values[:, columns.to(values.device)]
+            heel = c[:, :2].any(dim=1)
+            toe = c[:, 2:].any(dim=1)
+            pen.append(heel & ~toe)
+        return torch.stack(pen, dim=1).to(torch.float32).mean(dim=1)
+
+
 class StandStillPenalty(ManagerTermBase):
     """Penalize a moving command that produces almost no planar motion."""
 

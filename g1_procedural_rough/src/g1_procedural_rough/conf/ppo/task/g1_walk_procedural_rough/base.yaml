@@ -474,6 +474,14 @@ reward:
         - [left_foot_contact_0, left_foot_contact_1, left_foot_contact_2, left_foot_contact_3]
         - [right_foot_contact_0, right_foot_contact_1, right_foot_contact_2, right_foot_contact_3]
       contact_threshold: 0.5
+  toe_up_stance:
+    func: g1_procedural_rough.tasks.g1_rough.task_terms.ToeUpStancePenalty
+    weight: -1.0
+    params:
+      sensor_groups:
+        - [left_foot_contact_0, left_foot_contact_1, left_foot_contact_2, left_foot_contact_3]
+        - [right_foot_contact_0, right_foot_contact_1, right_foot_contact_2, right_foot_contact_3]
+      contact_threshold: 0.5
   terrain_base_height:
     func: g1_procedural_rough.tasks.g1_rough.task_terms.TerrainBaseHeight
     weight: 0.0
