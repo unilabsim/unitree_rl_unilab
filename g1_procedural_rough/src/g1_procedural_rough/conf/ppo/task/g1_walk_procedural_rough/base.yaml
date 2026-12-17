@@ -136,6 +136,7 @@ env:
   observations:
     policy:
       enable_corruption: true
+      nan_policy: sanitize
       terms:
         base_lin_vel:
           func: unilab.envs.mdp.builtin_sensor
@@ -208,6 +209,7 @@ env:
             n_max: 0.02
             operation: add
     critic:
+      nan_policy: sanitize
       terms:
         base_lin_vel:
           func: unilab.envs.mdp.builtin_sensor
@@ -460,6 +462,14 @@ reward:
     weight: -1.0
     params:
       body_names: [left_ankle_roll_link, right_ankle_roll_link]
+      sensor_groups:
+        - [left_foot_contact_0, left_foot_contact_1, left_foot_contact_2, left_foot_contact_3]
+        - [right_foot_contact_0, right_foot_contact_1, right_foot_contact_2, right_foot_contact_3]
+      contact_threshold: 0.5
+  foot_full_contact:
+    func: g1_procedural_rough.tasks.g1_rough.task_terms.FootFullContactReward
+    weight: 0.5
+    params:
       sensor_groups:
         - [left_foot_contact_0, left_foot_contact_1, left_foot_contact_2, left_foot_contact_3]
         - [right_foot_contact_0, right_foot_contact_1, right_foot_contact_2, right_foot_contact_3]

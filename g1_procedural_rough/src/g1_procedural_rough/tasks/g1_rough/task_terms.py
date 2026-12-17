@@ -121,6 +121,25 @@ class FootFlatStancePenalty(_FootContactTerm):
         return torch.sum(nonflat * contact, dim=1)
 
 
+class FootFullContactReward(_FootContactTerm):
+    """Reward full sole contact (all heel+toe sensors) during stance.
+
+    Each foot exposes four sole sensors (heel-left/right, toe-left/right).
+    A toe-up or heel-first stance keeps only two of them active; this term
+    rewards all four being active while the foot is in stance.
+    """
+
+    def __call__(self, env, **params) -> torch.Tensor:
+        del params
+        values = self._contact_values(env)
+        full = []
+        for columns in self._columns:
+            c = values[:, columns.to(values.device)]
+            active = c.sum(dim=1)
+            full.append((active == c.shape[1]) & c.any(dim=1))
+        return torch.stack(full, dim=1).to(torch.float32).mean(dim=1)
+
+
 class StandStillPenalty(ManagerTermBase):
     """Penalize a moving command that produces almost no planar motion."""
 
