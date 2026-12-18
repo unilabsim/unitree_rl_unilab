@@ -43,3 +43,40 @@ uv run g1-proc-rough train --algo ppo --task g1_walk_procedural_rough --sim mjwa
 - **Tuning runs (4096 envs, 5k)**: H1 (penalty -1.0) and H3 (penalty -0.5),
   both past 2000 iters with level ~5.3; near-view videos show flat feet.
 - **Training-side robustness**: see `patches/FINITE_VALIDATION_NONFATAL.md`.
+
+## Fixed version (2026-12-18): H6 — default config
+
+The task defaults now reproduce the fixed delivery version **H6** (no CLI
+overrides needed):
+
+- 4096 envs, 5000 iters, PPO + mjwarp, 50 Hz, headless (`training.no_play=true`)
+- Foot stack: `foot_flat_stance` -2.0, `foot_full_contact` +1.0,
+  `toe_up_stance` -2.0, `feet_phase.swing_height` 0.07,
+  `foot_clearance.target_height` 0.08
+- Trained in **2 h 21 min on one RTX 5090** (1.70 s/iter, ~57.8k transitions/s)
+
+### CLI (default = H6)
+
+```bash
+cd g1_procedural_rough
+MUJOCO_GL=egl HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled \
+uv run g1-proc-rough train --algo ppo --task g1_walk_procedural_rough --sim mjwarp
+```
+
+Module form:
+
+```bash
+MUJOCO_GL=egl HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled \
+PYTHONPATH=$PWD/src .venv/bin/python -m unilab.scripts.train_rsl_rl \
+  --config-dir src/g1_procedural_rough/conf/ppo --config-name config \
+  task=g1_walk_procedural_rough/mjwarp
+```
+
+### H6 results (7 terrains, mjlab difficulty 0.30, 32 rollouts each, +0.6 m/s, 5 s, survive + >=2.4 m)
+
+| flat | slope | slope_inv | stairs | stairs_inv | random_rough | wave | total |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 32/32 | 31/32 | 32/32 | 31/32 | 31/32 | 32/32 | 32/32 | **221/224** |
+
+224/224 survived; `toe_up_ratio` 0.10-0.27 (preliminary foot-flat version was 0.60).
+Reference: mjlab tuned model_2249 = 209/224.

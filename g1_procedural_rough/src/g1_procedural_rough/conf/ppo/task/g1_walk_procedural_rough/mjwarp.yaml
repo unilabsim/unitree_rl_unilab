@@ -7,12 +7,14 @@ defaults:
 training:
   task_name: UnitreeG1WalkProceduralRough
   sim_backend: mjwarp
+  no_play: true
   play_render_mode: record
 
 algo:
-  num_envs: 2048
-  # Match mjlab Mjlab-Velocity-Rough-Unitree-G1 budget.
-  max_iterations: 30000
+  num_envs: 4096
+  # Default budget of the fixed H6 version (2h21m on one RTX 5090):
+  # 4096 envs x 5000 iters. Override algo.max_iterations for longer runs.
+  max_iterations: 5000
   # Gentler early exploration: 0.5 keeps the initial random policy from
   # slamming the feet into the procedural terrain.
   actor:
