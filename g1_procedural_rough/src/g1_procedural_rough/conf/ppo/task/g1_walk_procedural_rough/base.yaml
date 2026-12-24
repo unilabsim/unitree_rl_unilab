@@ -27,7 +27,7 @@ play_profile:
 
 env:
   scene:
-    model_file: src/g1_procedural_rough/assets/robots/g1/g1.xml
+    model_file: src/g1_procedural_rough/assets/robots/g1/g1_procedural_rough.xml
     default_keyframe_name: stand
     fragment_files:
       - src/g1_procedural_rough/assets/robots/g1/g1_procedural_rough_task.xml
