@@ -14,6 +14,10 @@
     <contact name="right_foot_contact_1" geom1="floor" geom2="right_foot_contact_1_geom" data="found" num="1" reduce="mindist"/>
     <contact name="right_foot_contact_2" geom1="floor" geom2="right_foot_contact_2_geom" data="found" num="1" reduce="mindist"/>
     <contact name="right_foot_contact_3" geom1="floor" geom2="right_foot_contact_3_geom" data="found" num="1" reduce="mindist"/>
+    <!-- Hip-support exploit guard used by HipContactTermination and HipContactPenalty. -->
+    <contact name="pelvis_contact" geom1="floor" geom2="pelvis_collision" data="found" num="1" reduce="mindist"/>
+    <contact name="left_hip_contact" geom1="floor" geom2="left_hip_collision" data="found" num="1" reduce="mindist"/>
+    <contact name="right_hip_contact" geom1="floor" geom2="right_hip_collision" data="found" num="1" reduce="mindist"/>
   </sensor>
 
   <keyframe>

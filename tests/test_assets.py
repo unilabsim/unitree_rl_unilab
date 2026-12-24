@@ -147,3 +147,17 @@ def test_motion_profiles_resolve_into_downstream_cache(tmp_path: Path, monkeypat
 
     assert resolved == str(tmp_path / "hosted" / "motions" / "g1" / "example.npz")
     assert Path(resolved).read_bytes() == b"npz"
+
+
+def test_packaged_g1_procedural_rough_visual_wrapper_loads_with_demo_floor() -> None:
+    mujoco = pytest.importorskip("mujoco")
+    from unitree_rl_unilab.assets import _resolver as unitree_assets
+
+    model_file = unitree_assets._stage_robot("g1") / "g1_procedural_rough.xml"
+    model = mujoco.MjModel.from_xml_path(str(model_file))
+    texture_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_TEXTURE, "groundplane")
+    material_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_MATERIAL, "groundplane")
+    assert texture_id >= 0
+    assert material_id >= 0
+    assert model.tex_type[texture_id] == mujoco.mjtTexture.mjTEXTURE_2D
+    assert model.mat_reflectance[material_id] == pytest.approx(0.0)

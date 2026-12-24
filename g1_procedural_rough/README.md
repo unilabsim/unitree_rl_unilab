@@ -8,6 +8,18 @@ mjlab's `Mjlab-Velocity-Rough-Unitree-G1`.
 - Curriculum: `terrain_levels_by_progress`
 - Backend: `mjwarp` (MuJoCo-Warp GPU), with `mujoco` fallback
 - Rewards: mjlab velocity/posture/foot semantics
+- Rendering: the G1 Rough wrapper uses Uni-Perceptive's light-gray checker floor and matching skybox/headlight settings.
+
+## Rendering parity with Uni-Perceptive
+
+The task-specific `g1_procedural_rough.xml` wrapper keeps the shared G1 robot XML and adds the visual contract used by the [Uni-Perceptive navigation demo](https://github.com/unilabsim/Uni-Perceptive/blob/main/src/uniperceptive/assets/robots/g1/navigation_unitree/floor_entity.xml):
+
+- skybox `rgb1=rgb2=(0.55, 0.55, 0.57)`
+- ground checker `rgb1=(0.62, 0.62, 0.63)`, `rgb2=(0.49, 0.49, 0.51)`
+- `texrepeat=(1.25, 1.25)` with zero reflectance
+- matching headlight, haze, directional light, azimuth, and elevation
+
+This wrapper is used by the generated MuJoCo hfield scene, so playback and recorded evaluation videos use the same floor appearance. The terrain heightfield and contact geometry are unchanged.
 
 ## Run
 
