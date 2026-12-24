@@ -27,6 +27,30 @@ This wrapper is used by the generated MuJoCo hfield scene, so playback and recor
 uv run g1-proc-rough train --algo ppo --task g1_walk_procedural_rough --sim mjwarp
 ```
 
+## Seven-terrain evaluation
+
+The evaluation uses the seven fixed `G1Mjlab30*EvalTerrainCfg` entries already
+defined in the procedural terrain generator. Each run keeps the command at
+`+0.6 m/s`, rolls out 500 control steps, and writes one clip per terrain. The
+optional grid composition creates a single 4x2 MP4.
+
+```bash
+cd g1_procedural_rough
+uv run python scripts/eval_seven_terrains.py \
+  --load-run H6_5k_local \
+  --checkpoint 4999 \
+  --compose-grid
+```
+
+The generated heightfield is procedural, so evaluation does not add a
+terrain-specific XML. It reuses the existing `g1_procedural_rough.xml` visual
+wrapper and `g1_procedural_rough_task.xml` contact/keyframe fragment.
+
+The clips are written to `eval_outputs/seven_terrains/`. The script removes the
+previous playback file before each run and copies it only after the playback
+process exits, which keeps clips from different terrain configurations from
+being mixed.
+
 ## Tuning update (2026-12-17): toe-tipping + terrain alignment
 
 - **Toe-tipping fix**: `FootFlatStancePenalty` (stance-gated projected-gravity

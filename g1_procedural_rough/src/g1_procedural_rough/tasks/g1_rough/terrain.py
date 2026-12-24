@@ -107,9 +107,7 @@ class G1SlopeEvalTerrainCfg(TerrainGeneratorCfg):
     add_lights: bool = True
     sub_terrains: dict[str, SubTerrainCfg] = field(
         default_factory=lambda: {
-            "pyramid_slope": pyramid_slope(
-                proportion=1.0, slope_range=(0.3, 0.3), border_width=0.3
-            )
+            "pyramid_slope": pyramid_slope(proportion=1.0, slope_range=(0.3, 0.3), border_width=0.3)
         }
     )
 
@@ -169,9 +167,7 @@ class G1StairsEvalTerrainCfg(TerrainGeneratorCfg):
     add_lights: bool = True
     sub_terrains: dict[str, SubTerrainCfg] = field(
         default_factory=lambda: {
-            "pyramid_stairs": pyramid_stairs(
-                proportion=1.0, step_height_range=(0.03, 0.03)
-            )
+            "pyramid_stairs": pyramid_stairs(proportion=1.0, step_height_range=(0.03, 0.03))
         }
     )
 
@@ -191,9 +187,7 @@ class G1StairsInvEvalTerrainCfg(TerrainGeneratorCfg):
     add_lights: bool = True
     sub_terrains: dict[str, SubTerrainCfg] = field(
         default_factory=lambda: {
-            "pyramid_stairs_inv": pyramid_stairs_inv(
-                proportion=1.0, step_height_range=(0.03, 0.03)
-            )
+            "pyramid_stairs_inv": pyramid_stairs_inv(proportion=1.0, step_height_range=(0.03, 0.03))
         }
     )
 
@@ -304,9 +298,7 @@ class G1StairsHighEvalTerrainCfg(TerrainGeneratorCfg):
     add_lights: bool = True
     sub_terrains: dict[str, SubTerrainCfg] = field(
         default_factory=lambda: {
-            "pyramid_stairs": pyramid_stairs(
-                proportion=1.0, step_height_range=(0.06, 0.06)
-            )
+            "pyramid_stairs": pyramid_stairs(proportion=1.0, step_height_range=(0.06, 0.06))
         }
     )
 
@@ -326,9 +318,7 @@ class G1StairsInvHighEvalTerrainCfg(TerrainGeneratorCfg):
     add_lights: bool = True
     sub_terrains: dict[str, SubTerrainCfg] = field(
         default_factory=lambda: {
-            "pyramid_stairs_inv": pyramid_stairs_inv(
-                proportion=1.0, step_height_range=(0.06, 0.06)
-            )
+            "pyramid_stairs_inv": pyramid_stairs_inv(proportion=1.0, step_height_range=(0.06, 0.06))
         }
     )
 
@@ -382,7 +372,7 @@ class G1WaveHighEvalTerrainCfg(TerrainGeneratorCfg):
 
 @dataclass(kw_only=True)
 class G1Mjlab30SlopeEvalTerrainCfg(TerrainGeneratorCfg):
-    """mjlab difficulty-0.30 pyramid slope (slope 0.21, platform 2.0, border 0.25)."""
+    """mjlab difficulty-0.30 pyramid slope (slope 0.21, platform 2.0, border 0.3)."""
 
     seed: int | None = 42
     curriculum: bool = True
@@ -399,7 +389,7 @@ class G1Mjlab30SlopeEvalTerrainCfg(TerrainGeneratorCfg):
                 proportion=1.0,
                 slope_range=(0.21, 0.21),
                 platform_width=2.0,
-                border_width=0.25,
+                border_width=0.3,
             )
         }
     )
@@ -407,7 +397,7 @@ class G1Mjlab30SlopeEvalTerrainCfg(TerrainGeneratorCfg):
 
 @dataclass(kw_only=True)
 class G1Mjlab30SlopeInvEvalTerrainCfg(TerrainGeneratorCfg):
-    """mjlab difficulty-0.30 inverted slope (slope 0.21, platform 2.0, border 0.25)."""
+    """mjlab difficulty-0.30 inverted slope (slope 0.21, platform 2.0, border 0.3)."""
 
     seed: int | None = 42
     curriculum: bool = True
@@ -424,7 +414,7 @@ class G1Mjlab30SlopeInvEvalTerrainCfg(TerrainGeneratorCfg):
                 proportion=1.0,
                 slope_range=(0.21, 0.21),
                 platform_width=2.0,
-                border_width=0.25,
+                border_width=0.3,
             )
         }
     )
@@ -484,7 +474,7 @@ class G1Mjlab30StairsInvEvalTerrainCfg(TerrainGeneratorCfg):
 
 @dataclass(kw_only=True)
 class G1Mjlab30RandomRoughEvalTerrainCfg(TerrainGeneratorCfg):
-    """mjlab difficulty-0.30 random rough (noise 0.044 m, step 0.02, border 0.25)."""
+    """mjlab difficulty-0.30 random rough (noise 0.044 m, step 0.02, border 0.3)."""
 
     seed: int | None = 42
     curriculum: bool = True
@@ -501,7 +491,7 @@ class G1Mjlab30RandomRoughEvalTerrainCfg(TerrainGeneratorCfg):
                 proportion=1.0,
                 noise_range=(0.044, 0.044),
                 noise_step=0.02,
-                border_width=0.25,
+                border_width=0.3,
             )
         }
     )
@@ -509,7 +499,7 @@ class G1Mjlab30RandomRoughEvalTerrainCfg(TerrainGeneratorCfg):
 
 @dataclass(kw_only=True)
 class G1Mjlab30WaveEvalTerrainCfg(TerrainGeneratorCfg):
-    """mjlab difficulty-0.30 wave (amplitude 0.06 m, 4 waves, border 0.25)."""
+    """mjlab difficulty-0.30 wave (amplitude 0.06 m, 4 waves, border 0.3)."""
 
     seed: int | None = 42
     curriculum: bool = True
@@ -526,13 +516,14 @@ class G1Mjlab30WaveEvalTerrainCfg(TerrainGeneratorCfg):
                 proportion=1.0,
                 amplitude_range=(0.06, 0.06),
                 num_waves=4,
-                border_width=0.25,
+                border_width=0.3,
             )
         }
     )
 
 
 __all__ = [
+    "EVAL_TERRAIN_CONFIGS",
     "G1FlatTerrainCfg",
     "G1Mjlab30SlopeEvalTerrainCfg",
     "G1Mjlab30SlopeInvEvalTerrainCfg",
@@ -555,3 +546,15 @@ __all__ = [
     "G1SlopeEvalTerrainCfg",
     "G1SlopeInvEvalTerrainCfg",
 ]
+
+
+# Stable order for per-terrain evaluation and recorded comparison videos.
+EVAL_TERRAIN_CONFIGS: tuple[tuple[str, type[TerrainGeneratorCfg]], ...] = (
+    ("flat", G1FlatEvalTerrainCfg),
+    ("pyramid_slope", G1Mjlab30SlopeEvalTerrainCfg),
+    ("pyramid_slope_inv", G1Mjlab30SlopeInvEvalTerrainCfg),
+    ("pyramid_stairs", G1Mjlab30StairsEvalTerrainCfg),
+    ("pyramid_stairs_inv", G1Mjlab30StairsInvEvalTerrainCfg),
+    ("random_rough", G1Mjlab30RandomRoughEvalTerrainCfg),
+    ("wave_terrain", G1Mjlab30WaveEvalTerrainCfg),
+)
